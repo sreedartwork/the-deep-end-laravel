@@ -17,6 +17,7 @@ yarn-error.log
 
 docs/PROJECT_JOURNAL.md
 PROJECT-HANDOFF.md
+*.sql
 
 .DS_Store
 *.log
