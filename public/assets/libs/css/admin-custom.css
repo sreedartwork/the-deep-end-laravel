@@ -1,0 +1,745 @@
+/* ======================================================
+   The Deep End Admin Theme
+
+   Custom theme overrides for the Concept admin template.
+   This file loads after the original template stylesheet,
+   allowing the vendor CSS to remain untouched.
+   ====================================================== */
+
+@import url("https://fonts.googleapis.com/css?family=Bahiana|Carrois+Gothic+SC|Montserrat:400,500,600,700&display=swap");
+
+/* ======================================================
+   Theme Variables
+   ====================================================== */
+
+:root {
+    --deep-primary: #9a4c95;
+    --deep-primary-dark: #7e3f7a;
+    --deep-accent: #f08cae;
+
+    --deep-sidebar: #2d2133;
+    --deep-sidebar-hover: #44314d;
+    --deep-sidebar-text: #f8f5f5;
+
+    --deep-background: #f8f5f5;
+    --deep-surface: #ffffff;
+    --deep-header: #e8e0e1;
+
+    --deep-text: #242424;
+    --deep-text-muted: #66727c;
+
+    --deep-border: rgba(154, 76, 149, 0.2);
+    --deep-shadow: 0 8px 24px rgba(45, 33, 51, 0.08);
+
+    --deep-transition: 0.25s ease;
+}
+
+/* ======================================================
+   Global Page Styles
+   ====================================================== */
+
+html,
+body {
+    background: var(--deep-background);
+    color: var(--deep-text);
+    font-family: "Montserrat", sans-serif;
+}
+
+body {
+    font-weight: 400;
+}
+
+.dashboard-main-wrapper,
+.dashboard-wrapper,
+.dashboard-content {
+    background: var(--deep-background);
+}
+
+.dashboard-wrapper {
+    min-height: 100vh;
+}
+
+/* ======================================================
+   Top Navigation
+   ====================================================== */
+
+.dashboard-header .navbar {
+    background: var(--deep-header) !important;
+    border-bottom: 1px solid var(--deep-border);
+    box-shadow: 0 3px 12px rgba(45, 33, 51, 0.06);
+}
+
+.dashboard-header .navbar-brand {
+    color: var(--deep-primary) !important;
+    font-family: "Bahiana", cursive;
+    font-size: 2.8rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color var(--deep-transition);
+}
+
+.dashboard-header .navbar-brand:hover,
+.dashboard-header .navbar-brand:focus {
+    color: var(--deep-primary-dark) !important;
+    text-decoration: none;
+}
+
+.top-search-bar .form-control {
+    border: 2px solid rgba(154, 76, 149, 0.22);
+    border-radius: 6px;
+    background: var(--deep-surface);
+    color: var(--deep-text);
+    transition:
+        border-color var(--deep-transition),
+        box-shadow var(--deep-transition);
+}
+
+.top-search-bar .form-control:focus {
+    border-color: var(--deep-primary);
+    box-shadow: 0 0 0 0.2rem rgba(154, 76, 149, 0.14);
+}
+
+.top-search-bar .form-control::placeholder {
+    color: var(--deep-text-muted);
+}
+
+.nav-user-dropdown {
+    border: 1px solid var(--deep-border);
+    border-radius: 8px;
+    box-shadow: var(--deep-shadow);
+}
+
+.nav-user-info {
+    background: var(--deep-primary) !important;
+}
+
+.nav-user-name {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+}
+
+.nav-user-dropdown .dropdown-item {
+    color: var(--deep-text);
+    transition:
+        background-color var(--deep-transition),
+        color var(--deep-transition);
+}
+
+.nav-user-dropdown .dropdown-item:hover,
+.nav-user-dropdown .dropdown-item:focus {
+    background: rgba(154, 76, 149, 0.1);
+    color: var(--deep-primary-dark);
+}
+
+/* ======================================================
+   Sidebar
+   ====================================================== */
+
+.nav-left-sidebar.sidebar-dark {
+    background: var(--deep-sidebar) !important;
+    box-shadow: 4px 0 18px rgba(45, 33, 51, 0.12);
+}
+
+.nav-left-sidebar.sidebar-dark .menu-list {
+    background: var(--deep-sidebar);
+}
+
+.nav-left-sidebar.sidebar-dark .nav-divider {
+    color: var(--deep-accent) !important;
+    font-family: "Carrois Gothic SC", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.nav-left-sidebar.sidebar-dark .navbar-nav .nav-item {
+    margin: 0 0.75rem 0.35rem;
+}
+
+.nav-left-sidebar.sidebar-dark .navbar-nav .nav-link {
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    color: var(--deep-sidebar-text) !important;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    transition:
+        background-color var(--deep-transition),
+        color var(--deep-transition),
+        transform var(--deep-transition);
+}
+
+.nav-left-sidebar.sidebar-dark .navbar-nav .nav-link i {
+    color: var(--deep-accent) !important;
+    transition: color var(--deep-transition);
+}
+
+.nav-left-sidebar.sidebar-dark .navbar-nav .nav-link:hover,
+.nav-left-sidebar.sidebar-dark .navbar-nav .nav-link:focus {
+    background: var(--deep-sidebar-hover) !important;
+    color: #ffffff !important;
+    transform: translateX(3px);
+}
+
+.nav-left-sidebar.sidebar-dark .navbar-nav .nav-link:hover i,
+.nav-left-sidebar.sidebar-dark .navbar-nav .nav-link:focus i {
+    color: #ffffff !important;
+}
+
+.nav-left-sidebar.sidebar-dark .navbar-nav .active > .nav-link,
+.nav-left-sidebar.sidebar-dark .navbar-nav .nav-link.active {
+    background: var(--deep-primary) !important;
+    color: #ffffff !important;
+    box-shadow: 0 5px 14px rgba(154, 76, 149, 0.28);
+}
+
+.nav-left-sidebar.sidebar-dark .navbar-nav .active > .nav-link i,
+.nav-left-sidebar.sidebar-dark .navbar-nav .nav-link.active i {
+    color: #ffffff !important;
+}
+
+.nav-left-sidebar.sidebar-dark .submenu {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 6px;
+    margin-top: 0.35rem;
+}
+
+.nav-left-sidebar.sidebar-dark .submenu .nav-link {
+    padding-left: 2.4rem;
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 0.9rem;
+}
+
+.nav-left-sidebar.sidebar-dark .submenu .nav-link:hover,
+.nav-left-sidebar.sidebar-dark .submenu .nav-link:focus {
+    color: #ffffff !important;
+}
+
+/* ======================================================
+   Page Header
+   ====================================================== */
+
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.pageheader-title {
+    color: var(--deep-primary);
+    font-family: "Carrois Gothic SC", sans-serif;
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.pageheader-text {
+    max-width: 760px;
+    color: var(--deep-text-muted);
+    font-family: "Montserrat", sans-serif;
+    line-height: 1.7;
+}
+
+.breadcrumb {
+    background: transparent;
+}
+
+.breadcrumb-item,
+.breadcrumb-item a,
+.breadcrumb-item.active {
+    color: var(--deep-text-muted);
+}
+
+.breadcrumb-item a:hover {
+    color: var(--deep-primary);
+}
+
+/* ======================================================
+   Cards
+   ====================================================== */
+
+.card {
+    border: 1px solid rgba(154, 76, 149, 0.1);
+    border-radius: 10px;
+    background: var(--deep-surface);
+    box-shadow: var(--deep-shadow);
+    overflow: hidden;
+}
+
+.card-header {
+    border-bottom: 1px solid var(--deep-border);
+    background: var(--deep-surface);
+    color: var(--deep-text);
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+}
+
+.card-body {
+    color: var(--deep-text);
+}
+
+.card-footer {
+    border-top: 1px solid var(--deep-border);
+    background: var(--deep-surface);
+}
+
+.border-top-primary {
+    border-top: 4px solid var(--deep-primary) !important;
+}
+
+.text-primary {
+    color: var(--deep-primary) !important;
+}
+
+.text-muted {
+    color: var(--deep-text-muted) !important;
+}
+
+.metric-value h1,
+.card-body h1 {
+    color: var(--deep-text);
+    font-weight: 600;
+}
+
+/* ======================================================
+   Buttons
+   ====================================================== */
+
+.btn {
+    border-radius: 5px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    transition:
+        background-color var(--deep-transition),
+        border-color var(--deep-transition),
+        color var(--deep-transition),
+        transform var(--deep-transition),
+        box-shadow var(--deep-transition);
+}
+
+.btn-primary {
+    background: var(--deep-primary) !important;
+    border-color: var(--deep-primary) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background: var(--deep-primary-dark) !important;
+    border-color: var(--deep-primary-dark) !important;
+    color: #ffffff !important;
+    box-shadow: 0 5px 14px rgba(126, 63, 122, 0.24) !important;
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    background: transparent;
+    border-color: var(--deep-primary);
+    color: var(--deep-primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background: var(--deep-primary);
+    border-color: var(--deep-primary);
+    color: #ffffff;
+}
+
+
+/* ======================================================
+   Danger Buttons
+   Uses the Deep End accent color while keeping the
+   destructive action visually distinct.
+   ====================================================== */
+
+.btn-danger {
+    background: var(--deep-accent) !important;
+    border-color: var(--deep-accent) !important;
+    color: #ffffff !important;
+    transition:
+        background-color var(--deep-transition),
+        border-color var(--deep-transition),
+        transform var(--deep-transition),
+        box-shadow var(--deep-transition);
+}
+
+.btn-danger:hover,
+.btn-danger:focus,
+.btn-danger:active {
+    background: var(--deep-primary) !important;
+    border-color: var(--deep-primary) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(154, 76, 149, 0.25) !important;
+}
+
+.btn-success {
+    border-color: var(--deep-primary-dark);
+    background: var(--deep-primary-dark);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    border-color: var(--deep-primary);
+    background: var(--deep-primary);
+}
+
+/* ======================================================
+   Badges
+   ====================================================== */
+
+.badge-primary {
+    background: var(--deep-primary) !important;
+    color: #ffffff;
+}
+
+.badge-success {
+    background: var(--deep-primary-dark);
+}
+/* Standard menu item badge */
+.badge-light {
+    background: #ece7ef;
+    color: #6d4a74;
+    border: 1px solid rgba(154, 76, 149, 0.15);
+    font-weight: 500;
+}
+
+.badge-info {
+    background: var(--deep-accent);
+    color: var(--deep-text);
+}
+
+/* ======================================================
+   Links
+   ====================================================== */
+
+a {
+    color: var(--deep-primary);
+    transition: color var(--deep-transition);
+}
+
+a:hover,
+a:focus {
+    color: var(--deep-primary-dark);
+}
+
+/* ======================================================
+   Tables
+   ====================================================== */
+
+.table {
+    color: var(--deep-text);
+}
+
+.table thead,
+.table thead.bg-light,
+.table .bg-light {
+    background: rgba(154, 76, 149, 0.08) !important;
+}
+
+.table thead th {
+    border-bottom: 2px solid var(--deep-border);
+    color: var(--deep-primary-dark);
+    font-family: "Carrois Gothic SC", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.table td,
+.table th {
+    border-top: 1px solid rgba(154, 76, 149, 0.1);
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    transition: background-color var(--deep-transition);
+}
+
+.table tbody tr:hover {
+    background: rgba(240, 140, 174, 0.07);
+}
+
+/* ======================================================
+   Forms
+   ====================================================== */
+
+.form-group label {
+    color: var(--deep-primary-dark);
+    font-family: "Carrois Gothic SC", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.form-control,
+.custom-select {
+    min-height: 44px;
+    border: 2px solid rgba(154, 76, 149, 0.2);
+    border-radius: 6px;
+    color: var(--deep-text);
+    font-family: "Montserrat", sans-serif;
+    transition:
+        border-color var(--deep-transition),
+        box-shadow var(--deep-transition);
+}
+
+.form-control:focus,
+.custom-select:focus {
+    border-color: var(--deep-primary);
+    box-shadow: 0 0 0 0.2rem rgba(154, 76, 149, 0.14);
+}
+
+.form-control::placeholder {
+    color: #9a9fa5;
+}
+
+.invalid-feedback {
+    color: #a83f52;
+}
+
+.form-control.is-invalid {
+    border-color: #a83f52;
+}
+
+/* ======================================================
+   Alerts
+   ====================================================== */
+
+.alert-success {
+    border-color: rgba(154, 76, 149, 0.28);
+    background: rgba(154, 76, 149, 0.12);
+    color: var(--deep-primary-dark);
+}
+
+.alert-danger {
+    border-color: rgba(185, 74, 90, 0.3);
+    background: rgba(185, 74, 90, 0.1);
+    color: #8b3240;
+}
+
+/* ======================================================
+   Pagination
+   ====================================================== */
+
+.page-link {
+    border-color: var(--deep-border);
+    color: var(--deep-primary);
+}
+
+.page-link:hover,
+.page-link:focus {
+    border-color: var(--deep-primary);
+    background: rgba(154, 76, 149, 0.1);
+    color: var(--deep-primary-dark);
+}
+
+.page-item.active .page-link {
+    border-color: var(--deep-primary);
+    background: var(--deep-primary);
+    color: #ffffff;
+}
+
+/* ======================================================
+   Footer
+   ====================================================== */
+
+.footer {
+    border-top: 1px solid var(--deep-border);
+    background: var(--deep-header);
+    color: var(--deep-text-muted);
+}
+
+.footer strong {
+    color: var(--deep-primary);
+}
+
+.footer a {
+    color: var(--deep-primary);
+}
+
+/* ======================================================
+   Responsive Adjustments
+   ====================================================== */
+
+@media (max-width: 991px) {
+    .dashboard-header .navbar-brand {
+        font-size: 2.25rem;
+    }
+
+    .dashboard-content {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .pageheader-title {
+        font-size: 1.65rem;
+    }
+
+    .card {
+        border-radius: 8px;
+    }
+
+    .btn-block {
+        margin-bottom: 0.75rem;
+    }
+
+    .dashboard-header .navbar-brand {
+        font-size: 2rem;
+    }
+}
+
+/* ======================================================
+   Flash Messages
+   ====================================================== */
+
+.admin-flash-container {
+    padding: 1.25rem 1.875rem 0;
+}
+
+.admin-flash-container .alert {
+    margin-bottom: 0;
+    border-radius: 8px;
+    box-shadow: var(--deep-shadow);
+}
+
+/* ======================================================
+   Password Visibility Toggle
+   ====================================================== */
+
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+.password-field .form-control {
+    width: 100%;
+    padding-right: 3.75rem;
+    border-radius: 6px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.65rem;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--deep-primary);
+
+    cursor: pointer;
+    transform: translateY(-50%);
+
+    transition:
+        background-color var(--deep-transition),
+        color var(--deep-transition),
+        transform var(--deep-transition);
+}
+
+.password-toggle:hover,
+.password-toggle:focus {
+    background: rgba(154, 76, 149, 0.1);
+    color: var(--deep-primary-dark);
+    outline: none;
+}
+
+.password-toggle:active {
+    transform: translateY(-50%) scale(0.94);
+}
+
+.password-toggle:focus-visible {
+    box-shadow: 0 0 0 0.2rem rgba(154, 76, 149, 0.18);
+}
+
+.password-icon {
+    display: block;
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    pointer-events: none;
+}
+
+.password-icon-hide {
+    display: none;
+}
+
+.password-toggle.is-visible .password-icon-show {
+    display: none;
+}
+
+.password-toggle.is-visible .password-icon-hide {
+    display: block;
+}
+
+.password-field .form-control.is-invalid {
+    padding-right: 5.5rem;
+}
+
+.password-icon {
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: opacity 0.2s ease;
+}
+
+.password-icon-hide {
+    display: none;
+}
+
+.password-toggle.is-visible .password-icon-show {
+    display: none;
+}
+
+.password-toggle.is-visible .password-icon-hide {
+    display: block;
+}
+
+.input-group {
+    align-items: stretch;
+}
+
+.input-group > .form-control {
+    border-right: 0;
+}
+
+.input-group > .form-control:focus {
+    z-index: 3;
+}
+
+.input-group-append {
+    display: flex;
+}
+
+.input-group-append {
+    margin-left: -2px;
+}
+
+.input-group-append .password-toggle {
+    min-height: calc(2.875rem + 4px);
+}

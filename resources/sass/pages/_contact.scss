@@ -1,0 +1,228 @@
+// ======================================================
+// Contact Page
+//
+// Uses the shared Deep End design-system variables declared
+// near the top of resources/sass/app.scss.
+//
+// Important:
+// app.scss must declare the shared variables before importing:
+// @import "pages/contact";
+// ======================================================
+
+#contact-page {
+    background: $color-surface-light;
+    color: $color-text;
+}
+
+// ======================================================
+// Contact Hero
+// Introductory section at the top of the page.
+// ======================================================
+
+.contact-hero {
+    padding: 90px 0 70px;
+    background: $color-surface-light;
+}
+
+.contact-eyebrow {
+    margin-bottom: 0.75rem;
+    color: $color-primary;
+    font-family: $font-ui;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.contact-page-title {
+    max-width: 900px;
+    margin: 0 auto 1.5rem;
+    color: $color-primary;
+    font-family: $font-display;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 400;
+    line-height: 0.95;
+}
+
+.contact-page-intro {
+    max-width: 700px;
+    margin: 0 auto;
+    color: $color-text-muted;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+// ======================================================
+// Contact Details
+// Responsive cards for location, phone/email, and hours.
+// ======================================================
+
+.contact-details {
+    padding: 20px 0 20px;
+    background: $color-surface-light;
+}
+
+.contact-card {
+    min-height: 280px;
+    padding: 2rem;
+
+    background: $color-white;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(36, 36, 36, 0.08);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    transition:
+        transform $transition-fast,
+        box-shadow $transition-fast;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 28px rgba(36, 36, 36, 0.12);
+    }
+
+    h2 {
+        margin-bottom: 1.25rem;
+        color: $color-primary;
+        font-family: $font-ui;
+        font-size: 1.6rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    p,
+    address {
+        margin-bottom: 1rem;
+        color: $color-text-muted;
+        font-family: $font-body;
+        font-size: 1rem;
+        font-style: normal;
+        line-height: 1.8;
+    }
+
+    a {
+        color: $color-primary;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color $transition-fast;
+
+        &:hover,
+        &:focus {
+            color: $color-primary-dark;
+            text-decoration: none;
+        }
+    }
+}
+
+.contact-card-icon {
+    margin-bottom: 1.25rem;
+    color: $color-accent;
+    font-size: 2.5rem;
+}
+
+// ======================================================
+// Reservation Call To Action
+// Gives visitors a clear next step from the contact page.
+// ======================================================
+
+.contact-cta {
+    padding: 60px 0;
+    background: $color-primary;
+    color: $color-white;
+
+    h2 {
+        margin-bottom: 1rem;
+        color: $color-white;
+        font-family: $font-display;
+        font-size: clamp(3rem, 6vw, 5rem);
+        font-weight: 400;
+        line-height: 1;
+    }
+
+    p {
+        max-width: 620px;
+        margin: 0 auto 2rem;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.05rem;
+    }
+}
+
+.contact-reservation-link {
+    display: inline-block;
+    padding: 0.95rem 1.5rem;
+
+    background: $color-white;
+    color: $color-primary;
+    border: 2px solid $color-white;
+
+    font-family: $font-ui;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    transition:
+        background-color $transition-fast,
+        color $transition-fast,
+        transform $transition-fast;
+
+    &:hover,
+    &:focus {
+        background: transparent;
+        color: $color-white;
+        text-decoration: none;
+        transform: translateY(-2px);
+    }
+}
+
+// ======================================================
+// Tablet
+// ======================================================
+
+@media (max-width: 991px) {
+    .contact-hero {
+        padding: 70px 0 55px;
+    }
+
+    .contact-details {
+        padding-bottom: 70px;
+    }
+
+    .contact-cta {
+        padding: 70px 0;
+    }
+}
+
+// ======================================================
+// Mobile
+// ======================================================
+
+@media (max-width: 767px) {
+    .contact-hero {
+        padding: 55px 0 40px;
+    }
+
+    .contact-page-title {
+        font-size: 3.5rem;
+    }
+
+    .contact-page-intro {
+        font-size: 1rem;
+    }
+
+    .contact-details {
+        padding-bottom: 55px;
+    }
+
+    .contact-card {
+        min-height: auto;
+        padding: 1.5rem;
+    }
+
+    .contact-cta {
+        padding: 55px 0;
+    }
+}

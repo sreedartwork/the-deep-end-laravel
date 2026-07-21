@@ -1,0 +1,106 @@
+#offers-thank-you {
+    min-height: calc(100vh - 150px);
+    display: flex;
+    align-items: center;
+    background: $color-surface-light;
+
+    .offers-thank-you-content {
+        width: 100%;
+        padding: 6rem 0;
+    }
+
+    .offers-thank-you-eyebrow {
+        margin-bottom: 1rem;
+        color: $color-primary;
+        font-family: $font-ui;
+        font-size: 1rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .offers-thank-you-title {
+        max-width: 900px;
+        margin: 0 auto 1.5rem;
+        color: $color-primary;
+        font-family: $font-display;
+        font-size: clamp(3.5rem, 8vw, 6rem);
+        line-height: 0.95;
+    }
+
+    .offers-thank-you-message {
+        max-width: 720px;
+        margin: 0 auto 2.5rem;
+        color: $color-text-muted;
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .offers-thank-you-actions {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .offers-thank-you-primary,
+    .offers-thank-you-secondary {
+        padding: 0.9rem 1.6rem;
+        border-radius: 6px;
+        font-family: $font-ui;
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        transition:
+            background-color $transition-fast,
+            color $transition-fast,
+            border-color $transition-fast,
+            transform $transition-fast;
+
+        &:hover {
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+    }
+
+    .offers-thank-you-primary {
+        background: $color-primary;
+        border: 2px solid $color-primary;
+        color: $color-white;
+
+        &:hover {
+            background: $color-primary-dark;
+            border-color: $color-primary-dark;
+            color: $color-white;
+        }
+    }
+
+    .offers-thank-you-secondary {
+        background: transparent;
+        border: 2px solid $color-primary;
+        color: $color-primary;
+
+        &:hover {
+            background: $color-primary;
+            color: $color-white;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    #offers-thank-you {
+        min-height: auto;
+
+        .offers-thank-you-content {
+            padding: 4rem 1rem;
+        }
+
+        .offers-thank-you-title {
+            font-size: 3.5rem;
+        }
+
+        .offers-thank-you-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+}

@@ -1,0 +1,153 @@
+#offers-page {
+    background: $color-surface-light;
+
+    .offers-hero {
+        padding: 6rem 0 3rem;
+        text-align: center;
+    }
+
+    .offers-eyebrow {
+        color: $color-primary;
+        font-family: $font-ui;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+    }
+
+    .offers-title {
+        color: $color-primary;
+        font-family: $font-display;
+        font-size: clamp(3.5rem, 7vw, 5.5rem);
+        line-height: 0.95;
+        margin-bottom: 1.5rem;
+    }
+
+    .offers-intro {
+        max-width: 700px;
+        margin: 0 auto;
+        color: $color-text-muted;
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .offers-content {
+        padding-bottom: 6rem;
+    }
+
+    .offers-benefits,
+    .offers-form-card {
+        background: $color-white;
+        padding: 2.5rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        height: 100%;
+    }
+
+    .offers-benefits h2,
+    .offers-form-title {
+        color: $color-primary;
+        font-family: $font-display;
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .offers-benefits-list {
+        padding: 0;
+        margin: 0 0 2rem;
+        list-style: none;
+
+        li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: $color-text;
+            font-size: 1.05rem;
+        }
+
+        i {
+            color: $color-primary;
+            margin-right: 0.75rem;
+        }
+    }
+
+    .offers-benefits-note,
+    .offers-form-copy,
+    .offers-consent {
+        color: $color-text-muted;
+        line-height: 1.8;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+
+        label {
+            color: $color-primary;
+            font-family: $font-ui;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            height: auto;
+            padding: 0.9rem 1rem;
+            border: 2px solid rgba($color-primary, 0.25);
+            border-radius: 8px;
+            transition: border-color $transition-fast,
+                        box-shadow $transition-fast;
+
+            &:focus {
+                border-color: $color-primary;
+                box-shadow: 0 0 0 0.2rem rgba(154, 76, 149, 0.15);
+            }
+        }
+    }
+
+    .offers-submit {
+        margin-top: 1rem;
+    }
+}
+
+@media (max-width: 991px) {
+
+    #offers-page {
+
+        .offers-hero {
+            padding: 4rem 0 2rem;
+        }
+
+        .offers-benefits {
+            margin-bottom: 2rem;
+        }
+
+        .offers-benefits,
+        .offers-form-card {
+            padding: 2rem;
+        }
+
+        .offers-title {
+            font-size: 4rem;
+        }
+
+        .offers-benefits h2,
+        .offers-form-title {
+            font-size: 2.5rem;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+
+    #offers-page {
+
+        .offers-title {
+            font-size: 3.25rem;
+        }
+
+        .offers-benefits,
+        .offers-form-card {
+            padding: 1.5rem;
+        }
+    }
+}

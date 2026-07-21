@@ -1,0 +1,168 @@
+#menu {
+
+    background: linear-gradient(
+      rgba(245, 241, 242, 0.92),
+      rgba(245, 241, 242, 0.92)
+    ),
+    url("/img/banner-bcg.jpg");
+
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+
+  padding: 80px 0;
+  // ======================================================
+  // Deep End Dynamic Menu
+  // Styles database-driven categories and food items to
+  // resemble the original Deep End menu presentation.
+  // ======================================================
+
+  .menu-category {
+    margin-bottom: 3rem;
+  }
+
+  // ======================================================
+  // Category Headers
+  // Bahiana matches the decorative Deep End heading style.
+  // ======================================================
+
+  .primary-color {
+    color: #9a4c95;
+    font-family: "Bahiana", cursive;
+    font-size: 2.6rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 2px;
+
+    margin-top: 2rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+
+    border-bottom: 2px solid #9a4c95;
+  }
+
+  // ======================================================
+  // Menu Items
+  // Normal items are displayed without boxes.
+  // Featured items receive the Deep End-style border.
+  // ======================================================
+
+  .single-item {
+  position: relative;
+
+  background: transparent !important;
+  border: none;
+  box-shadow: none;
+
+  padding: 0.75rem 0;
+  margin-bottom: 2rem;
+
+  &:hover {
+    background: transparent;
+    transform: none;
+    box-shadow: none;
+  }
+}
+.single-item:not(.featured) {
+  background: transparent !important;
+}
+
+.single-item.featured {
+  position: relative;
+  border: 2px solid rgba(105, 46, 100, 0.75);
+  border-radius: 0;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.35);
+  
+}
+
+  .single-item-text {
+    flex: 1;
+    min-width: 0;
+    padding-right: 1.25rem;
+
+    h2 {
+      color: #242424;
+      font-family: "Carrois Gothic SC", sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  .text-food {
+    color: #242424;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+
+    margin-bottom: 0;
+    text-transform: none;
+  }
+
+  .single-item-price {
+    min-width: 115px;
+    text-align: right;
+
+    h1 {
+      color: #9a4c95;
+      font-family: "Carrois Gothic SC", sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 1px;
+
+      margin-bottom: 0;
+    }
+  }
+
+  // ======================================================
+  // Chef Selection Badge
+  // Appears only when food_items.is_featured is true.
+  // Positioned over the upper border like the original.
+  // ======================================================
+
+  .chef-selection-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+
+    background: rgba(105, 46, 100, 0.9);
+    color: #ffffff;
+
+    padding: 7px 13px;
+
+    font-family: "Carrois Gothic SC", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+}
+
+// ======================================================
+// Small Devices
+// ======================================================
+
+@media (min-width: 0) and (max-width: 767px) {
+  #menu-page {
+    padding: 20px;
+  }
+}
+
+// ======================================================
+// Medium Devices
+// ======================================================
+
+@media (min-width: 768px) and (max-width: 991px) {
+  #menu-page {
+    padding: 20px;
+  }
+}

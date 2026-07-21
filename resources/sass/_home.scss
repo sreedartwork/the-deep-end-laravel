@@ -1,0 +1,226 @@
+.welcome-jumbo {
+    transform: translate3d(300px, 0, 0);
+    max-width: calc(100vw - 300px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: #ed4852; /* Old browsers */
+    background: -moz-radial-gradient(
+        center,
+        ellipse cover,
+        #ed4852 0%,
+        #9c1b24 100%
+    ); /* FF3.6-15 */
+    background: -webkit-radial-gradient(
+        center,
+        ellipse cover,
+        #ed4852 0%,
+        #9c1b24 100%
+    ); /* Chrome10-25,Safari5.1-6 */
+    background: radial-gradient(
+        ellipse at center,
+        #ed4852 0%,
+        #9c1b24 100%
+    ); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    overflow: hidden;
+    padding: 100px;
+    .status {
+        display: inline-block;
+        padding: 10px 15px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: white;
+        background: black;
+        border-radius: 5px;
+        align-self: flex-start;
+        margin-bottom: 20px;
+    }
+    h1 {
+        font-size: 4rem;
+        font-weight: 900;
+        align-self: flex-start;
+        color: white;
+        margin-bottom: 100px;
+    }
+    .burger-fries {
+        width: 100%;
+        // max-width: 1000px;
+        // animation: moveUpandDown 1s linear infinite;
+        position: relative;
+    }
+    // @keyframes moveUpandDown {
+    //   0%, 100%{
+    //     bottom:0;
+    //   }
+    //   50%{
+    //     bottom:30px;
+    //   }
+    // }
+}
+// Small devices (landscape phones, 576px and up)
+@media (min-width: 576px) {
+    .side-menu {
+        // display: none;
+    }
+}
+
+// Medium devices (tablets, 768px and up)
+@media (min-width: 768px) {
+}
+
+// Large devices (desktops, 992px and up)
+@media (min-width: 992px) {
+}
+
+// Extra large devices (large desktops, 1200px and up)
+@media (min-width: 1200px) {
+}
+#chef-selections {
+  background: #f5f1f2;
+
+  .chef-selection-card {
+    background: rgba(255, 255, 255, 0.75);
+    height: 100%;
+    overflow: hidden;
+    border: 2px solid rgba(154, 76, 149, 0.25);
+    transition: all 0.25s ease;
+  }
+
+  .chef-selection-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(154, 76, 149, 0.75);
+  }
+
+  .chef-selection-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .chef-selection-body {
+    padding: 1.5rem;
+  }
+
+  .chef-selection-label {
+    display: inline-block;
+    background: #9a4c95;
+    color: #ffffff;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .chef-selection-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .chef-selection-title {
+    margin: 0;
+    font-family: "Carrois Gothic SC", sans-serif;
+    font-size: 1.6rem;
+    color: #242424;
+  }
+
+  .chef-selection-price {
+    flex-shrink: 0;
+    font-weight: 700;
+    color: #9a4c95;
+  }
+
+  .chef-selection-description {
+    margin-bottom: 0;
+    color: #242424;
+    line-height: 1.6;
+  }
+}
+#home-reservations {
+  background: linear-gradient(
+      rgba(36, 36, 36, 0.75),
+      rgba(36, 36, 36, 0.75)
+    ),
+    url("/img/banner-bcg.jpg");
+
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+
+  .reservation-callout {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .reservation-title {
+    color: #ffffff;
+
+    font-family: "Bahiana", cursive;
+    font-size: 4rem;
+
+    margin-bottom: 1rem;
+  }
+
+  .reservation-copy {
+    color: #ffffff;
+
+    font-size: 1.2rem;
+    line-height: 1.8;
+
+    margin-bottom: 2rem;
+  }
+}
+#home-contact {
+  background: #ffffff;
+
+  .home-contact-title {
+    color: #9a4c95;
+    font-family: "Bahiana", cursive;
+    font-size: 4rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .home-contact-copy {
+    max-width: 650px;
+    color: #242424;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .home-contact-details {
+    color: #242424;
+
+    p {
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    strong {
+      color: #9a4c95;
+      font-family: "Carrois Gothic SC", sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  #home-contact {
+    .home-contact-title {
+      font-size: 3.25rem;
+    }
+
+    .text-lg-right {
+      text-align: left !important;
+    }
+  }
+}
