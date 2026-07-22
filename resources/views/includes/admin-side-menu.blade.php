@@ -56,37 +56,29 @@
                         <ul class="nav flex-column">
 
                             <li class="nav-item">
-                                <a
-                                    class="nav-link {{ request()->is('admin/food-categories') ? 'active' : '' }}"
-                                    href="/admin/food-categories"
-                                >
+                                <a class="nav-link {{ request()->is('admin/food-categories') ? 'active' : '' }}"
+                                   href="/admin/food-categories">
                                     All Food Categories
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a
-                                    class="nav-link {{ request()->is('admin/food-categories/create') ? 'active' : '' }}"
-                                    href="/admin/food-categories/create"
-                                >
+                                <a class="nav-link {{ request()->is('admin/food-categories/create') ? 'active' : '' }}"
+                                   href="/admin/food-categories/create">
                                     Add Food Category
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a
-                                    class="nav-link {{ request()->is('admin/food-items') ? 'active' : '' }}"
-                                    href="/admin/food-items"
-                                >
+                                <a class="nav-link {{ request()->is('admin/food-items') ? 'active' : '' }}"
+                                   href="/admin/food-items">
                                     All Food Items
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a
-                                    class="nav-link {{ request()->is('admin/food-items/create') ? 'active' : '' }}"
-                                    href="/admin/food-items/create"
-                                >
+                                <a class="nav-link {{ request()->is('admin/food-items/create') ? 'active' : '' }}"
+                                   href="/admin/food-items/create">
                                     Add Food Item
                                 </a>
                             </li>
@@ -116,19 +108,15 @@
                         <ul class="nav flex-column">
 
                             <li class="nav-item">
-                                <a
-                                    class="nav-link {{ request()->is('admin/members*') ? 'active' : '' }}"
-                                    href="/admin/members"
-                                >
+                                <a class="nav-link {{ request()->is('admin/members*') ? 'active' : '' }}"
+                                   href="/admin/members">
                                     Club Members
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a
-                                    class="nav-link {{ request()->is('admin/reservations*') ? 'active' : '' }}"
-                                    href="/admin/reservations"
-                                >
+                                <a class="nav-link {{ request()->is('admin/reservations*') ? 'active' : '' }}"
+                                   href="/admin/reservations">
                                     Reservations
                                 </a>
                             </li>
@@ -136,6 +124,9 @@
                         </ul>
                     </div>
                 </li>
+
+                @auth
+                @if(Auth::user()->isOwner())
 
                 {{-- Users --}}
                 <li class="nav-item">
@@ -158,19 +149,15 @@
                         <ul class="nav flex-column">
 
                             <li class="nav-item">
-                                <a
-                                    class="nav-link {{ request()->is('admin/users') ? 'active' : '' }}"
-                                    href="/admin/users"
-                                >
+                                <a class="nav-link {{ request()->is('admin/users') ? 'active' : '' }}"
+                                   href="/admin/users">
                                     All Users
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a
-                                    class="nav-link {{ request()->is('admin/users/create') ? 'active' : '' }}"
-                                    href="/admin/users/create"
-                                >
+                                <a class="nav-link {{ request()->is('admin/users/create') ? 'active' : '' }}"
+                                   href="/admin/users/create">
                                     Add User
                                 </a>
                             </li>
@@ -200,28 +187,22 @@
                         <ul class="nav flex-column">
 
                             <li class="nav-item">
-                                <a
-                                    class="nav-link {{ request()->is('admin/settings/general') ? 'active' : '' }}"
-                                    href="/admin/settings/general"
-                                >
+                                <a class="nav-link {{ request()->is('admin/settings/general') ? 'active' : '' }}"
+                                   href="/admin/settings/general">
                                     General Settings
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a
-                                    class="nav-link {{ request()->is('admin/settings/seo') ? 'active' : '' }}"
-                                    href="/admin/settings/seo"
-                                >
+                                <a class="nav-link {{ request()->is('admin/settings/seo') ? 'active' : '' }}"
+                                   href="/admin/settings/seo">
                                     SEO Settings
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a
-                                    class="nav-link {{ request()->is('admin/settings/social') ? 'active' : '' }}"
-                                    href="/admin/settings/social"
-                                >
+                                <a class="nav-link {{ request()->is('admin/settings/social') ? 'active' : '' }}"
+                                   href="/admin/settings/social">
                                     Social Accounts
                                 </a>
                             </li>
@@ -229,6 +210,9 @@
                         </ul>
                     </div>
                 </li>
+
+                @endif
+                @endauth
 
             </ul>
         </div>
