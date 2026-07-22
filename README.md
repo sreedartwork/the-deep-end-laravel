@@ -18,7 +18,13 @@ This project was developed as a portfolio application to demonstrate practical L
 
 # Live Demo
 
-🚧 Coming Soon
+Live Application: https://thedeepend.sreedthecoder.com/
+
+GitHub Repository: https://github.com/sreedartwork/the-deep-end-laravel
+
+Manager Demo: https://thedeepend.sreedthecoder.com/login
+
+> The demo account has limited Manager permissions for demonstration purposes.
 
 ---
 
@@ -80,6 +86,7 @@ The goal of this project was to build a complete Laravel application that demons
 - Edit users
 - Delete users
 - Duplicate email validation
+- Strong password validation
 - Password confirmation
 - Password visibility toggle
 - Prevent administrators from deleting themselves
@@ -195,18 +202,6 @@ The application follows Laravel's MVC architecture.
 
 ---
 
-### Contact
-
-![Contact](README-assets/contact-page.png)
-
----
-
-### Offers
-
-![Offers](README-assets/offers-page.png)
-
----
-
 ## Administration
 
 ### Dashboard
@@ -257,13 +252,13 @@ The application uses Laravel's built-in authentication system and includes:
 Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/the-deep-end.git
+git clone https://github.com/sreedartwork/the-deep-end-laravel.git
 ```
 
 Navigate into the project
 
 ```bash
-cd the-deep-end
+cd the-deep-end-laravel
 ```
 
 Install PHP dependencies
