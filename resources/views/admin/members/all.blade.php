@@ -86,19 +86,29 @@
 
                                             <td>
                                                 <strong>
-                                                    {{ $member->fname }}
-                                                    {{ $member->lname }}
+                                                    @if(Auth::user()->hasRole('Demo'))
+                                                        Demo Member
+                                                    @else
+                                                        {{ $member->fname }}
+                                                        {{ $member->lname }}
+                                                    @endif
                                                 </strong>
                                             </td>
 
                                             <td>
-                                                <a href="mailto:{{ $member->email }}">
-                                                    {{ $member->email }}
-                                                </a>
+                                                @if(Auth::user()->hasRole('Demo'))
+                                                    <span>demo@example.com</span>
+                                                @else
+                                                    <a href="mailto:{{ $member->email }}">
+                                                        {{ $member->email }}
+                                                    </a>
+                                                @endif
                                             </td>
 
                                             <td>
-                                                @if($member->phone_number)
+                                                @if(Auth::user()->hasRole('Demo'))
+                                                    <span>(555) 555-0100</span>
+                                                @elseif($member->phone_number)
                                                     <a href="tel:{{ $member->phone_number }}">
                                                         {{ $member->phone_number }}
                                                     </a>

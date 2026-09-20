@@ -83,21 +83,33 @@
 
                                             <td>
                                                 <strong>
-                                                    {{ $reservation->fname }}
-                                                    {{ $reservation->lname }}
+                                                    @if(Auth::user()->hasRole('Demo'))
+                                                        Demo Guest
+                                                    @else
+                                                        {{ $reservation->fname }}
+                                                        {{ $reservation->lname }}
+                                                    @endif
                                                 </strong>
                                             </td>
 
                                             <td>
-                                                <a href="mailto:{{ $reservation->email }}">
-                                                    {{ $reservation->email }}
-                                                </a>
+                                                @if(Auth::user()->hasRole('Demo'))
+                                                    <span>demo@example.com</span>
+                                                @else
+                                                    <a href="mailto:{{ $reservation->email }}">
+                                                        {{ $reservation->email }}
+                                                    </a>
+                                                @endif
                                             </td>
 
                                             <td>
-                                                <a href="tel:{{ $reservation->phone_number }}">
-                                                    {{ $reservation->phone_number }}
-                                                </a>
+                                                @if(Auth::user()->hasRole('Demo'))
+                                                    <span>(555) 555-0100</span>
+                                                @else
+                                                    <a href="tel:{{ $reservation->phone_number }}">
+                                                        {{ $reservation->phone_number }}
+                                                    </a>
+                                                @endif
                                             </td>
 
                                             <td>

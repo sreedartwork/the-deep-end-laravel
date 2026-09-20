@@ -37,7 +37,6 @@
 
         {{-- =====================================================
              Summary Cards
-             All values come from the application database.
              ===================================================== --}}
         <div class="row">
 
@@ -246,19 +245,33 @@
                                             <tr>
                                                 <td>
                                                     <strong>
-                                                        {{ $reservation->fname }}
-                                                        {{ $reservation->lname }}
+                                                        @if(Auth::user()->hasRole('Demo'))
+                                                            Demo Guest
+                                                        @else
+                                                            {{ $reservation->fname }}
+                                                            {{ $reservation->lname }}
+                                                        @endif
                                                     </strong>
                                                 </td>
 
                                                 <td>
-                                                    <div>
-                                                        {{ $reservation->email }}
-                                                    </div>
+                                                    @if(Auth::user()->hasRole('Demo'))
+                                                        <div>
+                                                            demo@example.com
+                                                        </div>
 
-                                                    <small class="text-muted">
-                                                        {{ $reservation->phone_number }}
-                                                    </small>
+                                                        <small class="text-muted">
+                                                            (555) 555-0100
+                                                        </small>
+                                                    @else
+                                                        <div>
+                                                            {{ $reservation->email }}
+                                                        </div>
+
+                                                        <small class="text-muted">
+                                                            {{ $reservation->phone_number }}
+                                                        </small>
+                                                    @endif
                                                 </td>
 
                                                 <td>
@@ -329,17 +342,31 @@
 
                                             <div>
                                                 <h5 class="mb-1">
-                                                    {{ $member->fname }}
-                                                    {{ $member->lname }}
+                                                    @if(Auth::user()->hasRole('Demo'))
+                                                        Demo Member
+                                                    @else
+                                                        {{ $member->fname }}
+                                                        {{ $member->lname }}
+                                                    @endif
                                                 </h5>
 
-                                                <p class="mb-1">
-                                                    {{ $member->email }}
-                                                </p>
+                                                @if(Auth::user()->hasRole('Demo'))
+                                                    <p class="mb-1">
+                                                        demo@example.com
+                                                    </p>
 
-                                                <small class="text-muted">
-                                                    {{ $member->phone_number }}
-                                                </small>
+                                                    <small class="text-muted">
+                                                        (555) 555-0100
+                                                    </small>
+                                                @else
+                                                    <p class="mb-1">
+                                                        {{ $member->email }}
+                                                    </p>
+
+                                                    <small class="text-muted">
+                                                        {{ $member->phone_number }}
+                                                    </small>
+                                                @endif
                                             </div>
 
                                             <small class="text-muted">
@@ -380,7 +407,6 @@
 
         {{-- =====================================================
              Quick Actions
-             Update these URLs only if your routes use different paths.
              ===================================================== --}}
         <div class="row">
             <div class="col-12">
@@ -403,7 +429,7 @@
                                         aria-hidden="true"
                                     ></i>
 
-                                    Manage Food Items
+                                    View Food Items
                                 </a>
                             </div>
 
@@ -435,19 +461,21 @@
                                 </a>
                             </div>
 
-                            <div class="col-xl-3 col-lg-6 col-md-6 col-12 mb-3">
-                                <a
-                                    href="{{ url('/admin/users') }}"
-                                    class="btn btn-primary btn-block"
-                                >
-                                    <i
-                                        class="fa fa-users mr-2"
-                                        aria-hidden="true"
-                                    ></i>
+                            @if(!Auth::user()->hasRole('Demo'))
+                                <div class="col-xl-3 col-lg-6 col-md-6 col-12 mb-3">
+                                    <a
+                                        href="{{ url('/admin/users') }}"
+                                        class="btn btn-primary btn-block"
+                                    >
+                                        <i
+                                            class="fa fa-users mr-2"
+                                            aria-hidden="true"
+                                        ></i>
 
-                                    Manage Users
-                                </a>
-                            </div>
+                                        Manage Users
+                                    </a>
+                                </div>
+                            @endif
 
                         </div>
                     </div>
