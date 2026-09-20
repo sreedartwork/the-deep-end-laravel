@@ -51,6 +51,7 @@
                         All Food Categories
                     </h5>
 
+                    @if(!Auth::user()->hasRole('Demo'))
                     <a
                         href="/admin/food-categories/create"
                         class="btn btn-primary"
@@ -58,6 +59,7 @@
                         <i class="fa fa-plus mr-2" aria-hidden="true"></i>
                         Add Category
                     </a>
+                @endif
                 </div>
 
                 <div class="card-body p-0">
@@ -72,12 +74,14 @@
                                         <th scope="col">ID</th>
                                         <th scope="col">Title</th>
                                         <th scope="col">Created</th>
+                                       @if(!Auth::user()->hasRole('Demo'))
                                         <th scope="col" class="text-center">
                                             Edit
                                         </th>
                                         <th scope="col" class="text-center">
                                             Delete
                                         </th>
+                                    @endif
                                     </tr>
                                 </thead>
 
@@ -98,7 +102,7 @@
                                             <td>
                                                 {{ optional($category->created_at)->format('M j, Y') }}
                                             </td>
-
+                                            @if(!Auth::user()->hasRole('Demo'))
                                             <td class="text-center">
                                                 <a
                                                     href="/admin/food-categories/{{ $category->id }}/edit"
@@ -134,7 +138,7 @@
                                                     </button>
                                                 </form>
                                             </td>
-
+                                            @endif
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -160,12 +164,16 @@
                                 the restaurant menu.
                             </p>
 
-                            <a
-                                href="/admin/food-categories/create"
-                                class="btn btn-primary"
-                            >
-                                Add First Category
-                            </a>
+
+
+                            @if(!Auth::user()->hasRole('Demo'))
+                                <a
+                                    href="/admin/food-categories/create"
+                                    class="btn btn-primary"
+                                >
+                                    Add First Category
+                                </a>
+                            @endif
 
                         </div>
 

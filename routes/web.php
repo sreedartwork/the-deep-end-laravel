@@ -101,68 +101,59 @@ Route::prefix('admin')
 
         // -------------------------------------------------
         // Dashboard
-        // Owner, Manager, and Staff
+        // Owner, Manager, Staff, and Demo
         // -------------------------------------------------
 
         Route::get(
             '/',
             'admin\AdminController@dashboard'
-        )->middleware('role:Owner,Manager,Staff');
+        )->middleware('role:Owner,Manager,Staff,Demo');
 
 
         // -------------------------------------------------
         // Reservations
-        // Owner, Manager, and Staff
+        // Demo may view, but cannot delete
         // -------------------------------------------------
 
-        Route::middleware('role:Owner,Manager,Staff')
-            ->group(function () {
+        Route::get(
+            '/reservations',
+            'admin\ReservationController@index'
+        )->middleware('role:Owner,Manager,Staff,Demo');
 
-                Route::get(
-                    '/reservations',
-                    'admin\ReservationController@index'
-                );
-
-                Route::delete(
-                    '/reservations/{id}/delete',
-                    'admin\ReservationController@delete'
-                );
-            });
-
+        Route::delete(
+            '/reservations/{id}/delete',
+            'admin\ReservationController@delete'
+        )->middleware('role:Owner,Manager,Staff');
 
         // -------------------------------------------------
         // Members
-        // Owner, Manager, and Staff
+        // Demo may view, but cannot delete
         // -------------------------------------------------
 
-        Route::middleware('role:Owner,Manager,Staff')
-            ->group(function () {
+        Route::get(
+            '/members',
+            'admin\MemberController@index'
+        )->middleware('role:Owner,Manager,Staff,Demo');
 
-                Route::get(
-                    '/members',
-                    'admin\MemberController@index'
-                );
-
-                Route::delete(
-                    '/members/{id}/delete',
-                    'admin\MemberController@delete'
-                );
-            });
-
-
-        // -------------------------------------------------
+        Route::delete(
+            '/members/{id}/delete',
+            'admin\MemberController@delete'
+        )->middleware('role:Owner,Manager,Staff');
+        
+                // -------------------------------------------------
         // Food Management
-        // Owner and Manager only
+        // Demo may view lists only
         // -------------------------------------------------
 
+        // Food Categories - View
+        Route::get(
+            '/food-categories',
+            'admin\FoodCategoriesController@index'
+        )->middleware('role:Owner,Manager,Demo');
+
+        // Food Categories - Management
         Route::middleware('role:Owner,Manager')
             ->group(function () {
-
-                // Food Categories
-                Route::get(
-                    '/food-categories',
-                    'admin\FoodCategoriesController@index'
-                );
 
                 Route::get(
                     '/food-categories/create',
@@ -188,13 +179,18 @@ Route::prefix('admin')
                     '/food-categories/{id}/delete',
                     'admin\FoodCategoriesController@delete'
                 );
+            });
 
 
-                // Food Items
-                Route::get(
-                    '/food-items',
-                    'admin\FoodItemsController@index'
-                );
+        // Food Items - View
+        Route::get(
+            '/food-items',
+            'admin\FoodItemsController@index'
+        )->middleware('role:Owner,Manager,Demo');
+
+        // Food Items - Management
+        Route::middleware('role:Owner,Manager')
+            ->group(function () {
 
                 Route::get(
                     '/food-items/create',

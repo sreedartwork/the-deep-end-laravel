@@ -66,9 +66,11 @@
                                         <th scope="col">Reservation Time</th>
                                         <th scope="col">Created</th>
                                        
-                                        <th scope="col" class="text-center">
-                                            Delete
-                                        </th>
+                                        @if(!Auth::user()->hasRole('Demo'))
+                                            <th scope="col" class="text-center">
+                                                Delete
+                                            </th>
+                                        @endif
                                     </tr>
                                 </thead>
 
@@ -111,7 +113,7 @@
                                             </td>
 
                                            
-
+                                        @if(!Auth::user()->hasRole('Demo'))
                                             <td class="text-center">
                                                 <form
                                                     action="/admin/reservations/{{ $reservation->id }}/delete"
@@ -134,6 +136,7 @@
                                                     </button>
                                                 </form>
                                             </td>
+                                        @endif    
                                         </tr>
                                     @endforeach
                                 </tbody>

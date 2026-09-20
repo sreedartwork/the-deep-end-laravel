@@ -62,12 +62,14 @@
                                 </a>
                             </li>
 
+                            @if(!Auth::user()->hasRole('Demo'))
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->is('admin/food-categories/create') ? 'active' : '' }}"
-                                   href="/admin/food-categories/create">
+                                href="/admin/food-categories/create">
                                     Add Food Category
                                 </a>
                             </li>
+                            @endif
 
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->is('admin/food-items') ? 'active' : '' }}"
@@ -76,12 +78,14 @@
                                 </a>
                             </li>
 
+                            @if(!Auth::user()->hasRole('Demo'))
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->is('admin/food-items/create') ? 'active' : '' }}"
-                                   href="/admin/food-items/create">
+                                href="/admin/food-items/create">
                                     Add Food Item
                                 </a>
                             </li>
+                            @endif
 
                         </ul>
                     </div>

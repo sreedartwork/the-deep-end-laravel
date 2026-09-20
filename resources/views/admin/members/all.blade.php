@@ -68,9 +68,11 @@
                                         <th scope="col">Email</th>
                                         <th scope="col">Phone</th>
                                         <th scope="col">Joined</th>
-                                        <th scope="col" class="text-center">
-                                            Delete
-                                        </th>
+                                        @if(!Auth::user()->hasRole('Demo'))
+                                            <th scope="col" class="text-center">
+                                                Delete
+                                            </th>
+                                        @endif
                                     </tr>
                                 </thead>
 
@@ -111,28 +113,30 @@
                                                 {{ optional($member->created_at)->format('M j, Y') }}
                                             </td>
 
-                                            <td class="text-center">
-                                                <form
-                                                    action="/admin/members/{{ $member->id }}/delete"
-                                                    method="POST"
-                                                    class="d-inline"
-                                                >
-                                                    @csrf
-                                                    @method('DELETE')
-
-                                                    <button
-                                                        type="submit"
-                                                        class="btn btn-sm btn-danger"
-                                                        aria-label="Delete {{ $member->fname }} {{ $member->lname }}"
-                                                        onclick="return confirm('Are you sure you want to delete this club member?');"
+                                            @if(!Auth::user()->hasRole('Demo'))
+                                                <td class="text-center">
+                                                    <form
+                                                        action="/admin/members/{{ $member->id }}/delete"
+                                                        method="POST"
+                                                        class="d-inline"
                                                     >
-                                                        <i
-                                                            class="far fa-trash-alt"
-                                                            aria-hidden="true"
-                                                        ></i>
-                                                    </button>
-                                                </form>
-                                            </td>
+                                                        @csrf
+                                                        @method('DELETE')
+
+                                                        <button
+                                                            type="submit"
+                                                            class="btn btn-sm btn-danger"
+                                                            aria-label="Delete {{ $member->fname }} {{ $member->lname }}"
+                                                            onclick="return confirm('Are you sure you want to delete this club member?');"
+                                                        >
+                                                            <i
+                                                                class="far fa-trash-alt"
+                                                                aria-hidden="true"
+                                                            ></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            @endif
 
                                         </tr>
                                     @endforeach

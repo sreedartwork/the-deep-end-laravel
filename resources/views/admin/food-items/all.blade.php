@@ -54,13 +54,15 @@
                         All Food Items
                     </h5>
 
-                    <a
-                        href="/admin/food-items/create"
-                        class="btn btn-primary"
-                    >
-                        <i class="fa fa-plus mr-2"></i>
-                        Add Food Item
-                    </a>
+                   @if(!Auth::user()->hasRole('Demo'))
+                        <a
+                            href="/admin/food-items/create"
+                            class="btn btn-primary"
+                        >
+                            <i class="fa fa-plus mr-2"></i>
+                            Add Food Item
+                        </a>
+                    @endif
 
                 </div>
 
@@ -81,12 +83,14 @@
                                         <th>Price</th>
                                         <th>Featured</th>
                                         <th>Created</th>
-                                        <th class="text-center">
-                                            Edit
-                                        </th>
-                                        <th class="text-center">
-                                            Delete
-                                        </th>
+                                        @if(!Auth::user()->hasRole('Demo'))
+                                            <th class="text-center">
+                                                Edit
+                                            </th>
+                                            <th class="text-center">
+                                                Delete
+                                            </th>
+                                        @endif
                                     </tr>
 
                                 </thead>
@@ -136,7 +140,7 @@
                                             <td>
                                                 {{ optional($item->created_at)->format('M j, Y') }}
                                             </td>
-
+                                            @if(!Auth::user()->hasRole('Demo'))
                                             <td class="text-center">
 
                                                 <a
@@ -169,7 +173,7 @@
                                                 </form>
 
                                             </td>
-
+                                           @endif 
                                         </tr>
 
                                     @endforeach
@@ -197,12 +201,14 @@
                                 restaurant menu.
                             </p>
 
-                            <a
-                                href="/admin/food-items/create"
-                                class="btn btn-primary"
-                            >
-                                Add First Food Item
-                            </a>
+                            @if(!Auth::user()->hasRole('Demo'))
+                                <a
+                                    href="/admin/food-items/create"
+                                    class="btn btn-primary"
+                                >
+                                    Add First Food Item
+                                </a>
+                            @endif
 
                         </div>
 
